@@ -3,7 +3,7 @@
     <h1>Tu carrito</h1>
     <?php if ($error !== ''): ?><p class="form-error" role="alert"><?= e($error) ?></p><?php endif; ?>
     <?php if ($lines === []): ?>
-        <div class="empty-state"><h3>Tu carrito está vacío.</h3><p>Encuentra una pieza que te guste en nuestro catálogo.</p><a class="button button-dark" href="index.php">Ver catálogo</a></div>
+        <div class="empty-state"><h3>Tu carrito está vacío.</h3><p>Encuentra una pieza que te guste en nuestro catálogo.</p><a class="button button-dark" href="./">Ver catálogo</a></div>
     <?php else: ?>
         <form method="post" class="cart-list">
             <?= csrf_field() ?><input type="hidden" name="action" value="update">

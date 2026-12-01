@@ -35,6 +35,6 @@ try {
     exit(
         '<!doctype html><html lang="es"><meta charset="utf-8"><title>Servicio no disponible</title>'
         . '<body><h1>Servicio temporalmente no disponible</h1>'
-        . '<p>Verifica que MariaDB local esté iniciado, que la base joyeria exista y que las variables DB_* sean correctas.</p></body></html>'
+        . '<p>Verifica las credenciales de la base de datos y que el esquema del proyecto esté importado.</p></body></html>'
     );
 }

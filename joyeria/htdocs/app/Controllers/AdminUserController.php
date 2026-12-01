@@ -81,7 +81,7 @@ final class AdminUserController extends Controller
 
                         $this->pdo->commit();
                         flash('success', 'Usuario guardado.');
-                        redirect('admin_users.php');
+                        redirect('usuarios');
                     } catch (PDOException $exception) {
                         if ($this->pdo->inTransaction()) {
                             $this->pdo->rollBack();

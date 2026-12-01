@@ -35,7 +35,7 @@ final class AccountController extends Controller
                 );
                 $_SESSION['user']['name'] = $name;
                 flash('success', 'Tus datos se actualizaron.');
-                redirect('account.php');
+                redirect('cuenta');
             }
             $profile['name'] = $name;
             $profile['last_name'] = $lastName;

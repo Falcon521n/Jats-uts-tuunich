@@ -16,5 +16,5 @@
         <label class="check-option"><input type="checkbox" name="terms" value="accepted" required> Acepto los términos y condiciones</label>
         <button class="button button-dark" type="submit">Crear mi cuenta</button>
     </form>
-    <p class="form-switch">¿Ya tienes cuenta? <a class="text-link" href="login.php">Inicia sesión</a></p>
+    <p class="form-switch">¿Ya tienes cuenta? <a class="text-link" href="acceso">Inicia sesión</a></p>
 </section>

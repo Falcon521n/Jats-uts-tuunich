@@ -26,7 +26,7 @@
             <label>Imagen (JPG, PNG o WebP, máximo 5 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
             <?php if ($product && ($currentImage = product_image_url($product['image_url'])) !== null): ?><p class="form-intro">Imagen actual: <a class="text-link" href="<?= e($currentImage) ?>" target="_blank" rel="noopener">ver</a></p><?php endif; ?>
             <button class="button button-dark" type="submit">Guardar producto</button>
-            <?php if ($product): ?><a class="text-link" href="admin_products.php">Cancelar edición</a><?php endif; ?>
+            <?php if ($product): ?><a class="text-link" href="productos">Cancelar edición</a><?php endif; ?>
         </form>
     </section>
     <section class="panel-card history-panel"><h2>Catálogo</h2>

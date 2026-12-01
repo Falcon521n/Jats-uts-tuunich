@@ -11,5 +11,5 @@
         </label>
         <button class="button button-dark" type="submit">Entrar</button>
     </form>
-    <p class="form-switch">¿Aún no tienes cuenta? <a class="text-link" href="register.php">Regístrate</a></p>
+    <p class="form-switch">¿Aún no tienes cuenta? <a class="text-link" href="registro">Regístrate</a></p>
 </section>

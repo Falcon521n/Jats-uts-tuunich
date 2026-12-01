@@ -35,7 +35,7 @@ final class AdminProductController extends Controller
                 } else {
                     $productsModel->toggleActive($id);
                     flash('success', 'Se actualizó el estado del producto.');
-                    redirect('admin_products.php');
+                    redirect('productos');
                 }
             } elseif ($action === 'save') {
                 $id = positive_int($_POST['product_id'] ?? null);
@@ -113,7 +113,7 @@ final class AdminProductController extends Controller
                         }
                         $this->pdo->commit();
                         flash('success', 'Producto guardado.');
-                        redirect('admin_products.php');
+                        redirect('productos');
                     } catch (DomainException $exception) {
                         if ($this->pdo->inTransaction()) {
                             $this->pdo->rollBack();

@@ -18,7 +18,7 @@
                 <label class="check-option"><input type="radio" name="is_active" value="0" <?= (string) ($_POST['is_active'] ?? $editUser['is_active'] ?? '1') === '0' ? 'checked' : '' ?>> Inactivo</label>
             </fieldset>
             <button class="button button-dark" type="submit">Guardar usuario</button>
-            <?php if ($editUser): ?><a class="text-link" href="admin_users.php">Cancelar edición</a><?php endif; ?>
+            <?php if ($editUser): ?><a class="text-link" href="usuarios">Cancelar edición</a><?php endif; ?>
         </form>
     </section>
 

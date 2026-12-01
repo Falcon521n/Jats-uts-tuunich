@@ -17,7 +17,7 @@ final class AuthController extends Controller
     public function login(): void
     {
         if (current_user() !== null) {
-            redirect('index.php');
+            redirect('./');
         }
 
         $errors = [];
@@ -47,7 +47,7 @@ final class AuthController extends Controller
                     if ($customerId !== null) {
                         $_SESSION['cart_id'] = (new CartModel($this->pdo))->findOrCreateActive($customerId);
                     }
-                    redirect('index.php');
+                    redirect('./');
                 }
             } else {
                 $errors[] = 'El usuario o la contraseña no son correctos.';
@@ -64,7 +64,7 @@ final class AuthController extends Controller
     public function register(): void
     {
         if (current_user() !== null) {
-            redirect('index.php');
+            redirect('./');
         }
 
         $errors = [];
@@ -98,7 +98,7 @@ final class AuthController extends Controller
                     unset($_SESSION['csrf_token']);
                     $_SESSION['user'] = $result['user'];
                     $_SESSION['cart_id'] = $result['cart_id'];
-                    redirect('account.php');
+                    redirect('cuenta');
                 } catch (PDOException $exception) {
                     if ($exception->getCode() === '23000') {
                         $errors[] = 'Ya existe una cuenta con ese correo.';
@@ -130,18 +130,8 @@ final class AuthController extends Controller
         }
         verify_csrf();
         $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $params = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000, [
-                'path' => $params['path'],
-                'domain' => $params['domain'],
-                'secure' => $params['secure'],
-                'httponly' => $params['httponly'],
-                'samesite' => $params['samesite'] ?? 'Lax',
-            ]);
-        }
         session_destroy();
-        redirect('login.php');
+        redirect('./');
     }
 
     private function authService(): AuthService

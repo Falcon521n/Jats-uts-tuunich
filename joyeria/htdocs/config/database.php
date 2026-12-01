@@ -2,25 +2,22 @@
 
 declare(strict_types=1);
 
-$localConfigFile = __DIR__ . '/database.local.php';
-if (is_file($localConfigFile)) {
-    $localConfig = require $localConfigFile;
-    foreach (['host', 'database', 'username', 'password'] as $key) {
-        if (!is_array($localConfig) || !isset($localConfig[$key]) || !is_string($localConfig[$key])) {
-            throw new RuntimeException('Invalid database.local.php configuration.');
-        }
-    }
+// Detecta si estás en local (XAMPP, etc.) o en el hosting
+$serverName = $_SERVER['SERVER_NAME'] ?? 'localhost';
+$esLocal = in_array($serverName, ['localhost', '127.0.0.1', '::1'], true) || PHP_SAPI === 'cli';
 
-    $host = $localConfig['host'];
-    $database = $localConfig['database'];
-    $username = $localConfig['username'];
-    $password = $localConfig['password'];
+if ($esLocal) {
+    // Base de datos local (XAMPP)
+    $host     = '127.0.0.1';
+    $database = 'joyeria';
+    $username = 'root';
+    $password = '';
 } else {
-    $host = getenv('DB_HOST') ?: '127.0.0.1';
-    $database = getenv('DB_NAME') ?: 'joyeria';
-    $username = getenv('DB_USER') ?: 'tuunich_local';
-    $password = getenv('DB_PASSWORD');
-    $password = $password === false ? '' : $password;
+    // InfinityFree
+    $host     = 'sql205.infinityfree.com';
+    $database = 'if0_43536409_mi_bd';
+    $username = 'if0_43536409';
+    $password = 'TU_NUEVA_CONTRASEÑA';
 }
 
 $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', $host, $database);

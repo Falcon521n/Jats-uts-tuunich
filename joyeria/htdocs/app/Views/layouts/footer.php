@@ -1,6 +1,6 @@
     </main>
     <footer class="site-footer">
-        <a class="brand brand-footer" href="index.php">
+        <a class="brand brand-footer" href="./">
             <span class="brand-mark" aria-hidden="true">T</span>
             <span>TUUNICH<small>JOYERÍA CON HISTORIA</small></span>
         </a>

@@ -106,11 +106,11 @@ final class CartController extends Controller
                     );
                     unset($_SESSION['cart_id']);
                     flash('success', 'Compra registrada. Número de venta: #' . $saleId);
-                    redirect('account.php');
+                    redirect('cuenta');
                 } else {
                     throw new DomainException('La acción solicitada no es válida.');
                 }
-                redirect('cart.php');
+                redirect('carrito');
             } catch (DomainException $exception) {
                 $error = $exception->getMessage();
             }

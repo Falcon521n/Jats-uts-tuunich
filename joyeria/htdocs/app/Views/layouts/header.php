@@ -16,22 +16,22 @@ $notice = consume_flash();
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="index.php" aria-label="Tuunich, inicio">
+        <a class="brand" href="./" aria-label="Tuunich, inicio">
             <span class="brand-mark" aria-hidden="true">T</span>
             <span>TUUNICH<small>JOYERÍA CON HISTORIA</small></span>
         </a>
         <nav class="main-nav" aria-label="Navegación principal">
-            <a href="index.php">Catálogo</a>
+            <a href="./">Catálogo</a>
             <?php if ($user === null): ?>
-                <a href="index.php#acceso">Iniciar sesión</a><a href="register.php">Crear cuenta</a>
+                <a href="./#acceso">Iniciar sesión</a><a href="registro">Crear cuenta</a>
             <?php elseif ($user['role'] === 'customer'): ?>
-                <a href="cart.php">Carrito</a><a href="account.php">Mi cuenta</a>
+                <a href="carrito">Carrito</a><a href="cuenta">Mi cuenta</a>
             <?php else: ?>
-                <a href="admin_products.php">Productos</a><a href="admin_users.php">Usuarios</a><a href="admin_reports.php">Reportes</a>
+                <a href="productos">Productos</a><a href="usuarios">Usuarios</a><a href="reportes">Reportes</a>
             <?php endif; ?>
         </nav>
         <?php if ($user !== null): ?>
-            <form method="post" action="logout.php" class="logout-form">
+            <form method="post" action="salir" class="logout-form">
                 <?= csrf_field() ?><button class="header-link" type="submit">Salir, <?= e($user['name']) ?></button>
             </form>
         <?php endif; ?>

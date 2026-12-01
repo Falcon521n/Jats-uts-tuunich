@@ -10,7 +10,7 @@
         <div class="hero-carousel" data-product-carousel role="region" aria-label="Productos disponibles">
             <div class="hero-carousel-slides">
                 <?php foreach ($featuredProducts as $index => $product): ?>
-                    <a class="hero-carousel-slide" data-carousel-slide href="product.php?id=<?= (int) $product['id'] ?>" <?= $index > 0 ? 'hidden' : '' ?>>
+                    <a class="hero-carousel-slide" data-carousel-slide href="pieza?id=<?= (int) $product['id'] ?>" <?= $index > 0 ? 'hidden' : '' ?>>
                         <img src="<?= e(product_image_url($product['image_url'])) ?>" alt="<?= e($product['name']) ?>">
                         <span class="hero-carousel-caption"><?= e($product['name']) ?></span>
                     </a>
@@ -38,9 +38,9 @@
             <p class="eyebrow">TUUNICH</p>
             <h2>Inicia sesión para <em>elegir.</em></h2>
             <p>Entra para guardar piezas en tu carrito y finalizar una compra de demostración.</p>
-            <a class="text-link" href="register.php">¿Primera vez? Crea una cuenta de cliente</a>
+            <a class="text-link" href="registro">¿Primera vez? Crea una cuenta de cliente</a>
         </div>
-        <form action="login.php" method="post" class="home-access-form">
+        <form action="acceso" method="post" class="home-access-form">
             <?= csrf_field() ?>
             <label>Usuario o correo
                 <input type="text" name="identifier" required maxlength="190" autocomplete="username">
@@ -58,7 +58,7 @@
         <div><p class="eyebrow">HECHAS PARA ENCONTRARTE</p><h2>Piezas con <em>carácter.</em></h2></div>
         <p class="section-intro">De manos artesanas a diseños contemporáneos, descubre la pieza que habla de ti.</p>
     </div>
-    <form class="catalog-controls catalog-filter-form" method="get" action="index.php" data-catalog-filter>
+    <form class="catalog-controls catalog-filter-form" method="get" action="./" data-catalog-filter>
         <div class="filter-grid">
             <label>Buscar
                 <input type="search" name="search" placeholder="Nombre o descripción" value="<?= e($search) ?>">
@@ -91,7 +91,7 @@
                 <?php endforeach; ?>
             </fieldset>
         <?php endif; ?>
-        <div class="filter-actions"><button type="submit" class="button button-dark">Aplicar filtros</button><a class="text-link" href="index.php#catalogo">Limpiar</a></div>
+        <div class="filter-actions"><button type="submit" class="button button-dark">Aplicar filtros</button><a class="text-link" href="./#catalogo">Limpiar</a></div>
     </form>
 
     <?php if ($products === []): ?>
@@ -104,7 +104,7 @@
         <div class="product-grid">
             <?php foreach ($products as $product): ?>
                 <article class="product-card">
-                    <a class="product-image product-image-<?= e($product['category']) ?>" href="product.php?id=<?= (int) $product['id'] ?>">
+                    <a class="product-image product-image-<?= e($product['category']) ?>" href="pieza?id=<?= (int) $product['id'] ?>">
                         <span class="category-tag"><?= e(ucfirst($product['category'])) ?></span>
                         <?php if (($imageUrl = product_image_url($product['image_url'])) !== null): ?>
                             <img class="product-photo" src="<?= e($imageUrl) ?>" alt="<?= e($product['name']) ?>" loading="lazy">
@@ -113,7 +113,7 @@
                     </a>
                     <div class="product-info">
                         <div>
-                            <h3><a href="product.php?id=<?= (int) $product['id'] ?>"><?= e($product['name']) ?></a></h3>
+                            <h3><a href="pieza?id=<?= (int) $product['id'] ?>"><?= e($product['name']) ?></a></h3>
                             <?php if ($product['category'] === 'artesanal' && $product['artisan_name']): ?><p class="artisan-name">Por <?= e($product['artisan_name']) ?></p><?php endif; ?>
                             <p class="artisan-name"><?= e($product['piece_type']) ?> · <?= e($product['material']) ?></p>
                         </div>

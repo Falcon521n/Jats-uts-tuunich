@@ -33,7 +33,7 @@ function require_role(PDO $pdo, string ...$roles): array
     $user = current_user();
     if ($user === null) {
         flash('error', 'Inicia sesión para continuar.');
-        redirect('login.php');
+        redirect('acceso');
     }
 
     $account = (new App\Models\UserModel($pdo))->findStatus((int) $user['id']);
@@ -41,7 +41,7 @@ function require_role(PDO $pdo, string ...$roles): array
         $_SESSION = [];
         session_regenerate_id(true);
         flash('error', 'Tu sesión terminó. Inicia sesión de nuevo.');
-        redirect('login.php');
+        redirect('acceso');
     }
 
     if ($account['role'] !== $user['role']) {

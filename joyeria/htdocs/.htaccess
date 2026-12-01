@@ -1,4 +1,40 @@
 Options -Indexes
+Options -MultiViews
+DirectoryIndex index.php
+
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[\s?]) [NC]
+RewriteRule ^index\.php$ ./ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+login\.php(?:[\s?]) [NC]
+RewriteRule ^login\.php$ acceso [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+register\.php(?:[\s?]) [NC]
+RewriteRule ^register\.php$ registro [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+cart\.php(?:[\s?]) [NC]
+RewriteRule ^cart\.php$ carrito [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+account\.php(?:[\s?]) [NC]
+RewriteRule ^account\.php$ cuenta [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+admin_products\.php(?:[\s?]) [NC]
+RewriteRule ^admin_products\.php$ productos [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+admin_users\.php(?:[\s?]) [NC]
+RewriteRule ^admin_users\.php$ usuarios [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+admin_reports\.php(?:[\s?]) [NC]
+RewriteRule ^admin_reports\.php$ reportes [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+product\.php(?:[\s?]) [NC]
+RewriteRule ^product\.php$ pieza [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+logout\.php(?:[\s?]) [NC]
+RewriteRule ^logout\.php$ salir [R=301,L]
+
+RewriteRule ^acceso$ login.php [L]
+RewriteRule ^registro$ register.php [L]
+RewriteRule ^carrito$ cart.php [L]
+RewriteRule ^cuenta$ account.php [L]
+RewriteRule ^productos$ admin_products.php [L]
+RewriteRule ^usuarios$ admin_users.php [L]
+RewriteRule ^reportes$ admin_reports.php [L]
+RewriteRule ^pieza$ product.php [L]
+RewriteRule ^salir$ logout.php [L]
 
 <Files "_bootstrap.php">
     Require all denied

@@ -16,13 +16,13 @@
         </dl>
         <?php if ((int) $product['stock'] > 0): ?>
             <?php if (current_user() !== null && current_user()['role'] === 'customer'): ?>
-                <form action="cart.php" method="post" class="add-cart-form" data-validate>
+                <form action="carrito" method="post" class="add-cart-form" data-validate>
                     <?= csrf_field() ?><input type="hidden" name="action" value="add"><input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
                     <label>Cantidad<input type="number" name="quantity" min="1" value="1" required></label>
                     <button class="button button-dark" type="submit">Agregar al carrito</button>
                 </form>
             <?php elseif (current_user() === null): ?>
-                <p class="form-intro"><a class="text-link" href="index.php#acceso">Inicia sesión</a> o <a class="text-link" href="register.php">crea una cuenta</a> para agregar esta pieza al carrito.</p>
+                <p class="form-intro"><a class="text-link" href="./#acceso">Inicia sesión</a> o <a class="text-link" href="registro">crea una cuenta</a> para agregar esta pieza al carrito.</p>
             <?php else: ?><p class="form-intro">El carrito está disponible para cuentas de cliente.</p><?php endif; ?>
         <?php endif; ?>
     </div>
