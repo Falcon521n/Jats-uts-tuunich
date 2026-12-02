@@ -6,12 +6,15 @@ namespace App\Models;
 
 use PDO;
 
+/** Ejecuta las consultas de persistencia del carrito y sus productos. */
 final class CartModel
 {
+    /** Conserva la conexión PDO usada por las operaciones del carrito. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Busca un carrito activo del cliente o crea uno cuando no existe. */
     public function findOrCreateActive(int $customerId): int
     {
         $ownsTransaction = !$this->pdo->inTransaction();
@@ -48,6 +51,7 @@ final class CartModel
         }
     }
 
+    /** Comprueba que el carrito pertenezca al cliente indicado. */
     public function isOwnedByCustomer(int $cartId, int $customerId): bool
     {
         $statement = $this->pdo->prepare(
@@ -58,6 +62,7 @@ final class CartModel
         return $statement->fetchColumn() !== false;
     }
 
+    /** Bloquea el carrito activo del cliente durante una transacción. */
     public function lockOwnedActive(int $cartId, int $customerId): bool
     {
         $statement = $this->pdo->prepare(
@@ -69,6 +74,7 @@ final class CartModel
         return $statement->fetchColumn() !== false;
     }
 
+    /** Devuelve las cantidades agrupadas por identificador de producto. */
     public function items(int $cartId): array
     {
         $statement = $this->pdo->prepare(
@@ -79,6 +85,7 @@ final class CartModel
         return $statement->fetchAll(PDO::FETCH_KEY_PAIR);
     }
 
+    /** Inserta un producto en el carrito o incrementa su cantidad existente. */
     public function add(int $cartId, int $productId, int $quantity): void
     {
         $statement = $this->pdo->prepare(
@@ -88,6 +95,7 @@ final class CartModel
         $statement->execute(['cart_id' => $cartId, 'product_id' => $productId, 'quantity' => $quantity]);
     }
 
+    /** Establece la cantidad de un producto que ya pertenece al carrito. */
     public function updateQuantity(int $cartId, int $productId, int $quantity): void
     {
         $statement = $this->pdo->prepare(
@@ -96,6 +104,7 @@ final class CartModel
         $statement->execute(['quantity' => $quantity, 'cart_id' => $cartId, 'product_id' => $productId]);
     }
 
+    /** Elimina del carrito la línea correspondiente al producto. */
     public function remove(int $cartId, int $productId): void
     {
         $statement = $this->pdo->prepare(
@@ -104,12 +113,14 @@ final class CartModel
         $statement->execute(['cart_id' => $cartId, 'product_id' => $productId]);
     }
 
+    /** Marca el carrito como finalizado después de confirmar una compra. */
     public function finalize(int $cartId): void
     {
         $statement = $this->pdo->prepare('UPDATE carts SET state = \'finalized\' WHERE id = :id');
         $statement->execute(['id' => $cartId]);
     }
 
+    /** Elimina todas las líneas de producto del carrito indicado. */
     public function clear(int $cartId): void
     {
         $statement = $this->pdo->prepare('DELETE FROM cart_items WHERE cart_id = :cart_id');

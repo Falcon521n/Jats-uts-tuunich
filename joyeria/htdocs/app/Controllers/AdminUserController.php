@@ -9,8 +9,10 @@ use App\Models\UserModel;
 use PDOException;
 use Throwable;
 
+/** Atiende la administración de cuentas de clientes desde el panel protegido. */
 final class AdminUserController extends Controller
 {
+    /** Lista, crea, modifica y desactiva usuarios según la acción solicitada. */
     public function index(): void
     {
         $admin = require_role($this->pdo, 'admin');

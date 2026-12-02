@@ -15,8 +15,10 @@ use App\Services\CartService;
 use App\Services\SaleService;
 use DomainException;
 
+/** Gestiona el carrito del cliente y el flujo de compra. */
 final class CartController extends Controller
 {
+    /** Muestra y procesa las acciones del carrito del cliente autenticado. */
     public function index(): void
     {
         $user = require_role($this->pdo, 'customer');

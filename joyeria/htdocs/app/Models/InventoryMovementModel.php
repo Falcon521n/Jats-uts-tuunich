@@ -6,12 +6,15 @@ namespace App\Models;
 
 use PDO;
 
+/** Registra los cambios de existencias para mantener su trazabilidad. */
 final class InventoryMovementModel
 {
+    /** Conserva la conexión PDO utilizada para registrar movimientos. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Inserta un movimiento asociado a producto, usuario, cantidad y motivo. */
     public function record(int $productId, ?int $userId, int $quantityChange, string $reason, string $note): void
     {
         if ($quantityChange === 0) {

@@ -15,8 +15,10 @@ use DomainException;
 use PDO;
 use Throwable;
 
+/** Coordina el pago, registro de venta y actualización transaccional del inventario. */
 final class SaleService
 {
+    /** Recibe la conexión y los modelos requeridos para completar una venta. */
     public function __construct(
         private PDO $pdo,
         private ProductModel $products,
@@ -29,6 +31,7 @@ final class SaleService
     ) {
     }
 
+    /** Valida el método de pago del carrito y comienza el proceso de compra. */
     public function checkoutCart(int $cartId, int $customerId, int $actorUserId, string $paymentMethod): int
     {
         if ($paymentMethod !== 'debit') {
@@ -38,6 +41,7 @@ final class SaleService
         return $this->complete($customerId, $actorUserId, $paymentMethod, $cartId);
     }
 
+    /** Valida existencias y cliente, registra los detalles y confirma los cambios en una transacción. */
     private function complete(
         int $customerId,
         int $actorUserId,
@@ -153,6 +157,7 @@ final class SaleService
         }
     }
 
+    /** Convierte una cantidad decimal de dinero a centavos para operar con enteros. */
     private function moneyToCents(string $value): int
     {
         $parts = explode('.', $value, 2);

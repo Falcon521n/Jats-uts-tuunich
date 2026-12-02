@@ -6,12 +6,15 @@ namespace App\Models;
 
 use PDO;
 
+/** Persiste ventas y recupera su historial y estadísticas. */
 final class SaleModel
 {
+    /** Conserva la conexión PDO usada por las consultas de ventas. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Registra la cabecera de una venta y devuelve su identificador. */
     public function create(int $customerId, int $paymentMethodId, string $total): int
     {
         $statement = $this->pdo->prepare(
@@ -27,6 +30,7 @@ final class SaleModel
         return (int) $this->pdo->lastInsertId();
     }
 
+    /** Inserta un producto dentro del detalle de la venta. */
     public function addItem(int $saleId, array $item): void
     {
         $statement = $this->pdo->prepare(
@@ -43,6 +47,7 @@ final class SaleModel
         ]);
     }
 
+    /** Devuelve el historial de ventas de un cliente dentro del periodo solicitado. */
     public function customerHistory(int $customerId, string $period): array
     {
         $sql = 'SELECT s.id, s.payment_method_id, pm.name AS payment_method, s.total, s.created_at,
@@ -61,6 +66,7 @@ final class SaleModel
         return $statement->fetchAll();
     }
 
+    /** Devuelve el detalle de ventas comprendidas entre las fechas indicadas. */
     public function dailyDetails(string $start, string $end): array
     {
         $statement = $this->pdo->prepare(
@@ -79,6 +85,7 @@ final class SaleModel
         return $statement->fetchAll();
     }
 
+    /** Agrupa por día las ventas comprendidas en el periodo mensual. */
     public function monthlyByDay(string $start, string $end): array
     {
         $statement = $this->pdo->prepare(
@@ -91,6 +98,7 @@ final class SaleModel
         return $statement->fetchAll();
     }
 
+    /** Calcula los totales de ventas para el rango de fechas indicado. */
     public function summary(string $start, string $end): array
     {
         $statement = $this->pdo->prepare(

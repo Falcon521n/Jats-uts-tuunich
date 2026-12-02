@@ -10,8 +10,10 @@ use App\Models\ProductModel;
 use DomainException;
 use Throwable;
 
+/** Gestiona las operaciones administrativas del catálogo y sus imágenes. */
 final class AdminProductController extends Controller
 {
+    /** Procesa el listado, alta, edición y activación de productos. */
     public function index(): void
     {
         $admin = require_role($this->pdo, 'admin');
@@ -135,15 +137,19 @@ final class AdminProductController extends Controller
             }
         }
 
+        $searchInput = $_GET['search'] ?? '';
+        $search = is_string($searchInput) ? trim(substr($searchInput, 0, 100)) : '';
         $this->render('admin/products', [
             'pageTitle' => 'Administrar productos | Tuunich',
             'errors' => $errors,
             'product' => $product,
             'categories' => $categoriesModel->all(),
-            'products' => $productsModel->allForAdministration(),
+            'products' => $productsModel->allForAdministration(search: $search),
+            'search' => $search,
         ]);
     }
 
+    /** Valida y almacena una imagen cargada; agrega errores de validación por referencia. */
     private function storeImage(array $upload, array &$errors): ?string
     {
         if (
@@ -178,6 +184,7 @@ final class AdminProductController extends Controller
         return $path;
     }
 
+    /** Elimina del almacenamiento local una imagen previamente asociada a un producto. */
     private function removeStoredImage(?string $path): void
     {
         if ($path === null) {

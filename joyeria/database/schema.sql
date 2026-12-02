@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS categories (
 
 INSERT IGNORE INTO categories (name, description) VALUES
     ('artesanal', 'Piezas elaboradas por manos artesanas'),
-    ('industrial', 'Piezas de fabricación industrial');
+    ('industrial', 'Piezas de fabricación industrial'),
+    ('accesorios', 'Accesorios y complementos para toda ocasión');
 
 CREATE TABLE IF NOT EXISTS products (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

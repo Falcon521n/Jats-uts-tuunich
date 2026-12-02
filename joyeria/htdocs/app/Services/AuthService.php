@@ -12,8 +12,10 @@ use App\Models\UserModel;
 use PDO;
 use Throwable;
 
+/** Contiene la lógica de autenticación y creación de cuentas de clientes. */
 final class AuthService
 {
+    /** Recibe los componentes necesarios para coordinar las operaciones de cuenta. */
     public function __construct(
         private PDO $pdo,
         private UserModel $users,
@@ -24,6 +26,7 @@ final class AuthService
     ) {
     }
 
+    /** Verifica las credenciales de una cuenta activa y devuelve su identidad autorizada. */
     public function authenticate(string $identifier, string $password): ?array
     {
         $account = $this->users->findActiveByLogin($identifier);
@@ -46,6 +49,7 @@ final class AuthService
         ];
     }
 
+    /** Crea en una transacción la cuenta, el perfil, el crédito y el carrito iniciales. */
     public function registerCustomer(array $data): array
     {
         $this->pdo->beginTransaction();

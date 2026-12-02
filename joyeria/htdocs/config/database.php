@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+/** Construye la conexión PDO usando la configuración local o las variables del entorno. */
+
 // Detecta si estás en local (XAMPP, etc.) o en el hosting
 $serverName = $_SERVER['SERVER_NAME'] ?? 'localhost';
 $esLocal = in_array($serverName, ['localhost', '127.0.0.1', '::1'], true) || PHP_SAPI === 'cli';

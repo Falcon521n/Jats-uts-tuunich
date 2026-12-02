@@ -8,12 +8,15 @@ use App\Models\CartModel;
 use App\Models\ProductModel;
 use DomainException;
 
+/** Aplica las reglas de negocio para modificar y consultar el carrito. */
 final class CartService
 {
+    /** Recibe los modelos que permiten validar productos y persistir el carrito. */
     public function __construct(private CartModel $carts, private ProductModel $products)
     {
     }
 
+    /** Agrega un producto disponible y valida la cantidad solicitada. */
     public function add(int $cartId, int $productId, int $quantity): void
     {
         $product = $this->products->findActive($productId);
@@ -28,6 +31,7 @@ final class CartService
         $this->carts->add($cartId, $productId, $quantity);
     }
 
+    /** Actualiza las cantidades de los productos que continúan disponibles. */
     public function update(int $cartId, array $quantities): void
     {
         $currentItems = $this->carts->items($cartId);
@@ -48,11 +52,13 @@ final class CartService
         }
     }
 
+    /** Quita un producto del carrito indicado. */
     public function remove(int $cartId, int $productId): void
     {
         $this->carts->remove($cartId, $productId);
     }
 
+    /** Devuelve las líneas del carrito con la información actual de sus productos. */
     public function lines(int $cartId): array
     {
         $items = $this->carts->items($cartId);

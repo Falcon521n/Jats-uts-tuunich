@@ -6,12 +6,15 @@ namespace App\Models;
 
 use PDO;
 
+/** Persiste las operaciones de creación y consulta de cuentas de usuario. */
 final class AccountModel
 {
+    /** Conserva la conexión PDO usada por las consultas de cuenta. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Inserta una cuenta con rol de cliente y devuelve su identificador. */
     public function createCustomerUser(array $user): int
     {
         $statement = $this->pdo->prepare(
@@ -28,6 +31,7 @@ final class AccountModel
         return (int) $this->pdo->lastInsertId();
     }
 
+    /** Indica si ya existe al menos una cuenta administrativa. */
     public function adminExists(): bool
     {
         return (bool) $this->pdo->query(
@@ -35,6 +39,7 @@ final class AccountModel
         )->fetchColumn();
     }
 
+    /** Inserta la cuenta administrativa inicial y devuelve su identificador. */
     public function createAdminUser(string $username, string $name, string $email, string $passwordHash): int
     {
         $statement = $this->pdo->prepare(

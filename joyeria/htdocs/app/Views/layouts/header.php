@@ -1,4 +1,5 @@
 <?php
+/** Define la cabecera común, la navegación y los avisos de la sesión. */
 $user = current_user();
 $notice = consume_flash();
 ?>

@@ -6,8 +6,16 @@
 2. Sube **el contenido de `joyeria/htdocs/`** a la carpeta `htdocs` de tu
    cuenta. No subas `database/` ni `bin/` dentro de la carpeta pública.
 3. Si la base de datos está vacía, importa `joyeria/database/schema.sql`
-   desde phpMyAdmin. Si ya tiene las tablas del proyecto, no vuelvas a importar
-   el esquema.
+   desde phpMyAdmin. Si ya tiene las tablas del proyecto, ejecuta esta
+   actualización en phpMyAdmin para añadir la tercera categoría:
+
+   ```sql
+   INSERT IGNORE INTO categories (name, description)
+   VALUES ('accesorios', 'Accesorios y complementos para toda ocasión');
+   ```
+
+   Las cuentas administrativas, que también gestionan el inventario, se crean
+   con `joyeria/bin/create_admin.php`.
 4. Selecciona PHP 8.0 o posterior en el panel y verifica que esté habilitado
    PDO MySQL.
 5. Abre el dominio HTTPS y comprueba el catálogo, el registro y las imágenes.

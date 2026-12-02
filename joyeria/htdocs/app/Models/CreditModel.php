@@ -6,18 +6,22 @@ namespace App\Models;
 
 use PDO;
 
+/** Persiste y consulta el límite y saldo de crédito de los clientes. */
 final class CreditModel
 {
+    /** Conserva la conexión PDO usada por las operaciones de crédito. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Crea el registro de crédito inicial de un cliente. */
     public function createForCustomer(int $customerId): void
     {
         $this->pdo->prepare('INSERT INTO customer_credit (customer_id) VALUES (:customer_id)')
             ->execute(['customer_id' => $customerId]);
     }
 
+    /** Obtiene el crédito del cliente y permite bloquear el registro en una transacción. */
     public function forCustomer(int $customerId, bool $lock = false): ?array
     {
         $statement = $this->pdo->prepare(
@@ -29,6 +33,7 @@ final class CreditModel
         return $statement->fetch() ?: null;
     }
 
+    /** Asigna el límite máximo de crédito permitido al cliente. */
     public function assignLimit(int $customerId, string $creditLimit): void
     {
         $this->pdo->prepare(
@@ -40,6 +45,7 @@ final class CreditModel
         )->execute(['customer_id' => $customerId, 'credit_limit' => $creditLimit]);
     }
 
+    /** Aumenta el saldo pendiente por una compra realizada a crédito. */
     public function increaseBalance(int $customerId, string $amount): void
     {
         $this->pdo->prepare(
@@ -48,6 +54,7 @@ final class CreditModel
         )->execute(['amount' => $amount, 'customer_id' => $customerId]);
     }
 
+    /** Registra un abono y actualiza el saldo del cliente dentro de una transacción. */
     public function applyPayment(int $customerId, string $amount, int $receivedBy, ?string $note): void
     {
         $this->pdo->prepare(

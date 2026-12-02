@@ -7,8 +7,10 @@ namespace App\Controllers;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
 
+/** Atiende la consulta del catálogo y la ficha individual de producto. */
 final class CatalogController extends Controller
 {
+    /** Muestra productos filtrados y paginados junto con las opciones del catálogo. */
     public function index(): void
     {
         $categoryModel = new CategoryModel($this->pdo);
@@ -67,6 +69,7 @@ final class CatalogController extends Controller
         ]);
     }
 
+    /** Muestra el detalle de un producto activo solicitado por identificador. */
     public function product(): void
     {
         $id = positive_int($_GET['id'] ?? null);

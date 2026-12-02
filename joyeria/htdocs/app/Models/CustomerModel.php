@@ -6,12 +6,15 @@ namespace App\Models;
 
 use PDO;
 
+/** Administra la persistencia de perfiles y datos asociados a clientes. */
 final class CustomerModel
 {
+    /** Conserva la conexión PDO usada por las consultas de clientes. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Crea el perfil de cliente asociado a una cuenta de usuario. */
     public function createForUser(int $userId, ?string $phone, ?string $address): int
     {
         $statement = $this->pdo->prepare(
@@ -22,6 +25,7 @@ final class CustomerModel
         return (int) $this->pdo->lastInsertId();
     }
 
+    /** Busca el identificador de cliente asociado a una cuenta de usuario. */
     public function findIdByUserId(int $userId): ?int
     {
         $statement = $this->pdo->prepare('SELECT id FROM customers WHERE user_id = :user_id');
@@ -31,6 +35,7 @@ final class CustomerModel
         return $customerId === false ? null : (int) $customerId;
     }
 
+    /** Bloquea el registro del cliente activo durante una transacción. */
     public function lockActive(int $customerId): bool
     {
         $statement = $this->pdo->prepare(
@@ -44,6 +49,7 @@ final class CustomerModel
         return $statement->fetchColumn() !== false;
     }
 
+    /** Devuelve los datos de cuenta y perfil para mostrar la página de cuenta. */
     public function profileForUser(int $userId): ?array
     {
         $statement = $this->pdo->prepare(
@@ -55,6 +61,7 @@ final class CustomerModel
         return $statement->fetch() ?: null;
     }
 
+    /** Actualiza el nombre y los datos de contacto de una cuenta de cliente. */
     public function updateProfile(int $userId, string $name, string $lastName, ?string $phone, ?string $address): void
     {
         $this->pdo->beginTransaction();
@@ -74,6 +81,7 @@ final class CustomerModel
         }
     }
 
+    /** Actualiza el teléfono y domicilio del perfil del usuario. */
     public function updateForUser(int $userId, ?string $phone, ?string $address): void
     {
         $statement = $this->pdo->prepare(
@@ -82,6 +90,7 @@ final class CustomerModel
         $statement->execute(['phone' => $phone, 'address' => $address, 'user_id' => $userId]);
     }
 
+    /** Comprueba si el cliente tiene registros relacionados que deban conservarse. */
     public function hasRelationships(int $customerId): bool
     {
         $statement = $this->pdo->prepare(
@@ -99,12 +108,14 @@ final class CustomerModel
         return (bool) $statement->fetchColumn();
     }
 
+    /** Elimina el perfil asociado al usuario cuando las reglas de integridad lo permiten. */
     public function deleteByUserId(int $userId): void
     {
         $statement = $this->pdo->prepare('DELETE FROM customers WHERE user_id = :user_id');
         $statement->execute(['user_id' => $userId]);
     }
 
+    /** Devuelve la lista de clientes activos para las tareas administrativas. */
     public function activeCustomers(): array
     {
         return $this->pdo->query(

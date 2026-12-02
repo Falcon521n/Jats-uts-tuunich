@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+/** Inicializa la sesión, la conexión y las dependencias comunes de la aplicación. */
+
 require_once __DIR__ . '/Support/functions.php';
 
 spl_autoload_register(static function (string $class): void {

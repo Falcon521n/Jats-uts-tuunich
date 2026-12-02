@@ -1,5 +1,5 @@
 <section class="content-page">
-    <p class="eyebrow">ADMINISTRACIÓN</p><h1>Productos</h1>
+    <p class="eyebrow">INVENTARIO</p><h1>Productos</h1>
     <?php foreach ($errors as $error): ?><p class="form-error" role="alert"><?= e($error) ?></p><?php endforeach; ?>
     <section class="panel-card">
         <h2><?= $product ? 'Editar producto' : 'Agregar producto' ?></h2>
@@ -30,6 +30,11 @@
         </form>
     </section>
     <section class="panel-card history-panel"><h2>Catálogo</h2>
+        <form method="get" class="report-filters">
+            <label>Buscar producto<input type="search" name="search" maxlength="100" value="<?= e($search) ?>" placeholder="Nombre, descripción o categoría"></label>
+            <button class="button button-dark" type="submit">Buscar</button>
+            <?php if ($search !== ''): ?><a class="text-link" href="productos">Limpiar</a><?php endif; ?>
+        </form>
         <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Tipo / material</th><th>Precio</th><th>Existencia</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
             <?php foreach ($products as $item): ?><tr>
                 <td><?= e($item['name']) ?></td><td><?= e(ucfirst($item['category'])) ?></td><td><?= e($item['piece_type'] . ' / ' . $item['material']) ?></td>

@@ -12,8 +12,10 @@ use App\Models\UserModel;
 use App\Services\AuthService;
 use PDOException;
 
+/** Gestiona el inicio de sesión, registro y cierre de sesión. */
 final class AuthController extends Controller
 {
+    /** Valida las credenciales e inicia la sesión de un usuario activo. */
     public function login(): void
     {
         if (current_user() !== null) {
@@ -61,6 +63,7 @@ final class AuthController extends Controller
         ]);
     }
 
+    /** Registra una cuenta de cliente junto con sus datos relacionados. */
     public function register(): void
     {
         if (current_user() !== null) {
@@ -122,6 +125,7 @@ final class AuthController extends Controller
         ]);
     }
 
+    /** Invalida la sesión actual después de verificar el token CSRF. */
     public function logout(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -134,6 +138,7 @@ final class AuthController extends Controller
         redirect('./');
     }
 
+    /** Construye el servicio de autenticación con sus dependencias PDO. */
     private function authService(): AuthService
     {
         return new AuthService(

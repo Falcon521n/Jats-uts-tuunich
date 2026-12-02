@@ -7,8 +7,10 @@ namespace App\Controllers;
 use App\Models\CustomerModel;
 use App\Models\SaleModel;
 
+/** Atiende las solicitudes de perfil e historial de compra del cliente. */
 final class AccountController extends Controller
 {
+    /** Muestra los datos de la cuenta y el historial de ventas del cliente autenticado. */
     public function index(): void
     {
         $user = require_role($this->pdo, 'customer');

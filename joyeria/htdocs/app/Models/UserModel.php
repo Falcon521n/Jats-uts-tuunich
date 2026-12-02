@@ -6,12 +6,15 @@ namespace App\Models;
 
 use PDO;
 
+/** Consulta y actualiza las cuentas de usuario y sus estados. */
 final class UserModel
 {
+    /** Conserva la conexión PDO usada por las consultas de usuarios. */
     public function __construct(private PDO $pdo)
     {
     }
 
+    /** Busca una cuenta activa por correo o nombre de usuario para iniciar sesión. */
     public function findActiveByLogin(string $identifier): ?array
     {
         $statement = $this->pdo->prepare(
@@ -24,6 +27,7 @@ final class UserModel
         return $statement->fetch() ?: null;
     }
 
+    /** Devuelve el estado y rol de una cuenta por su identificador. */
     public function findStatus(int $id): ?array
     {
         $statement = $this->pdo->prepare('SELECT name, `role`, is_active FROM users WHERE id = :id');
@@ -32,12 +36,14 @@ final class UserModel
         return $statement->fetch() ?: null;
     }
 
+    /** Actualiza el hash de contraseña de la cuenta indicada. */
     public function updatePasswordHash(int $id, string $hash): void
     {
         $statement = $this->pdo->prepare('UPDATE users SET password_hash = :hash WHERE id = :id');
         $statement->execute(['hash' => $hash, 'id' => $id]);
     }
 
+    /** Crea una cuenta con los datos validados por la capa de servicio. */
     public function create(array $user): int
     {
         $statement = $this->pdo->prepare(
@@ -56,6 +62,7 @@ final class UserModel
         return (int) $this->pdo->lastInsertId();
     }
 
+    /** Actualiza los datos administrativos de una cuenta existente. */
     public function update(int $id, array $user): void
     {
         $sql = 'UPDATE users SET name = :name, last_name = :last_name, email = :email,
@@ -76,6 +83,7 @@ final class UserModel
         $this->pdo->prepare($sql)->execute($parameters);
     }
 
+    /** Busca los datos de una cuenta para mostrarla en el formulario de administración. */
     public function findForAdministration(int $id): ?array
     {
         $statement = $this->pdo->prepare(
@@ -90,6 +98,7 @@ final class UserModel
         return $statement->fetch() ?: null;
     }
 
+    /** Devuelve el listado administrativo de cuentas con un límite de resultados. */
     public function listForAdministration(int $limit = 300): array
     {
         $statement = $this->pdo->query(
@@ -104,6 +113,7 @@ final class UserModel
         return $statement->fetchAll();
     }
 
+    /** Busca el rol del usuario y su saldo de crédito asociado. */
     public function findCustomerRoleAndBalance(int $id): ?array
     {
         $statement = $this->pdo->prepare(

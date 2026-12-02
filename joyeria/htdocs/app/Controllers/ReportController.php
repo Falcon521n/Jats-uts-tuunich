@@ -6,8 +6,10 @@ namespace App\Controllers;
 
 use App\Models\ReportModel;
 
+/** Atiende los reportes de ventas, inventario, clientes y categorías. */
 final class ReportController extends Controller
 {
+    /** Valida el periodo solicitado y presenta los resúmenes y detalles de ventas. */
     public function index(): void
     {
         require_role($this->pdo, 'admin');
@@ -42,6 +44,7 @@ final class ReportController extends Controller
         $summary = $mode === 'daily'
             ? $report->dailySummary($start, $end)
             : $report->monthlySummary($start, $end);
+        $inventory = $report->inventorySummary();
 
         $this->render('admin/reports', [
             'pageTitle' => 'Reportes de ventas | Tuunich',
@@ -53,6 +56,12 @@ final class ReportController extends Controller
             'currentYear' => $currentYear,
             'summary' => $summary,
             'details' => $details,
+            'inventory' => $inventory,
+            'inventoryByCategory' => $report->inventoryByCategory(),
+            'customers' => $report->customers(),
+            'categorySales' => $report->categorySales($start, $end),
+            'bestSellingProducts' => $report->bestSellingProducts($start, $end),
+            'salesExtremes' => $report->dailySalesExtremes($start, $end),
         ]);
     }
 }
