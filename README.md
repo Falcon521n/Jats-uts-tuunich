@@ -181,11 +181,3 @@ document root y mueve las imágenes existentes de `publico/cargas/` a
 4. Configurar copias de seguridad de la base de datos, límites de intentos de
    inicio de sesión y política de privacidad/términos publicados.
 5. Revisar accesibilidad y diseño con usuarios reales antes de producción.
-
-
-##  Documentación
-
-Toda la documentación y el material del proyecto (documentos de entrega, diagramas y presentaciones) están en la siguiente carpeta de One Drive:
- [Carpeta de documentación – Tuunich] https://alumnosuady-my.sharepoint.com/:f:/g/personal/a24216893_alumnos_uady_mx/IgAoI-kjrIb5RLknX0-WQugjAR2B2VdtFx2U2zPwBLBswfc?e=3JKxDO 
-
-> Si no puedes abrirla, solicita acceso a cualquier integrante del equipo.
